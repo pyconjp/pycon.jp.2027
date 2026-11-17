@@ -180,6 +180,17 @@ html.motion-paused{scroll-behavior:auto}
 .memories figcaption{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--ki);border:2px solid var(--ink);font-size:12px;font-weight:700;color:var(--ink)}
 .lead{text-align:center;font-weight:700;font-size:clamp(16px,2vw,19px);margin:-20px 0 40px}
 .lead mark{background:linear-gradient(transparent 62%,var(--ki) 62%);color:inherit;padding:0 .1em}
+/* 説明会や募集案内の告知先: 募集の最初に X へのリンクを置く。スマホ幅で折り返してもロゴが単独の行に落ちないよう、inline-block の中で文と一緒に流す */
+.x-note{display:flex;justify-content:center;margin:-20px 0 40px}
+.x-note a{display:inline-block;max-width:100%;padding:8px 18px;border-radius:24px;background:#fff;border:var(--bd);color:var(--ink);font-weight:700;font-size:14px;line-height:1.5;text-align:center;text-decoration:none;transition:translate .15s,box-shadow .15s}
+.x-note a:hover{translate:0 -2px;box-shadow:var(--sh)}
+.x-note a:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.x-note .x-logo{width:15px;height:15px;margin-right:8px;vertical-align:-2px}
+.x-note .x-handle{display:inline-block;margin-left:8px;color:var(--shu)}
+@media (prefers-reduced-motion:reduce){
+  .x-note a{transition:none}
+  .x-note a:hover{translate:none}
+}
 h3.sub-hd{display:flex;align-items:center;gap:10px;font-size:20px;margin:48px 0 18px}
 h3.sub-hd .n{font-family:"Outfit";font-weight:900;font-size:14px;color:#fff;background:var(--shu);border:2px solid var(--ink);border-radius:6px;padding:1px 9px}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
@@ -355,6 +366,7 @@ footer a{color:var(--shu)}
     <img class="floaty f2" src="img/web/shizuoka/tealeaf-illust.webp" alt="" width="280" height="243">
     <div class="sec-hd"><span class="en">JOIN US</span><h2 data-i18n="joinTitle">主催メンバー募集</h2></div>
     <p class="lead"><span data-i18n="leadStart">PyCon JP 2027 を</span><mark data-i18n="leadHighlight">いっしょにつくる仲間</mark><span data-i18n="leadEnd">を募集します</span></p>
+    <p class="x-note"><a href="https://x.com/pyconjapan" target="_blank" rel="noopener"><svg class="x-logo" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg><span data-i18n="xNotice">説明会や募集案内は X をご覧ください</span><span class="x-handle">@pyconjapan</span></a></p>
 
     <p class="mem-hd"><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></svg>PyCon JP 2026 HIROSHIMA</p>
     <div class="memories">
@@ -440,6 +452,7 @@ const translations = {
     "leadStart": "PyCon JP 2027 を",
     "leadHighlight": "いっしょにつくる仲間",
     "leadEnd": "を募集します",
+    "xNotice": "説明会や募集案内は X をご覧ください",
     "photoGroupAlt": "PyCon JP 2026 の参加者とスタッフの集合写真",
     "photoGroup": "みんなで",
     "photoSetupAlt": "演台に PyCon JP の幕を取り付けるスタッフ",
@@ -525,6 +538,7 @@ const translations = {
     "leadStart": "We’re looking for ",
     "leadHighlight": "teammates",
     "leadEnd": " to help create PyCon JP 2027.",
+    "xNotice": "Info sessions and recruiting updates are posted on X",
     "photoGroupAlt": "Group photo of PyCon JP 2026 attendees and organizers",
     "photoGroup": "Together",
     "photoSetupAlt": "Organizers attaching a PyCon JP banner to the lectern",
