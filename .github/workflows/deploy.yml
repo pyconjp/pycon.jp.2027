@@ -13,7 +13,7 @@ env:
   PAGES_PROJECT_NAME: pycon-jp-2027-staff
   # 本番に出してよい GitHub アカウント（1人だけ）
   # 事故防止で権限制御ではない（write 権限があれば、ブランチの workflow から secrets を使えるので外せる）
-  DEPLOY_ALLOWED_ACTOR: ikedaosushi
+  DEPLOY_ALLOWED_ACTOR: peacock0803sz
 
 jobs:
   authorize:
@@ -39,7 +39,7 @@ jobs:
     # workflow_dispatch を main 以外で実行しても本番に出さない
     if: github.ref == 'refs/heads/main'
     # concurrency は workflow 全体ではなくこの job に付ける。
-    # 全体に付けると許可されない実行も同じ group に入り、ikedaosushi の待機中の実行が取り消されて本番が古いまま残るため
+    # 全体に付けると許可されない実行も同じ group に入り、DEPLOY_ALLOWED_ACTOR の待機中の実行が取り消されて本番が古いまま残るため
     concurrency:
       group: deploy-production
       cancel-in-progress: false
