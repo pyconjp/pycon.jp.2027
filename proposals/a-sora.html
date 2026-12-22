@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="pageTitle">PyCon JP 2027 主催メンバー募集</title>
-<meta name="description" content="PyCon JP 2027(2027年9月24日〜26日、静岡・沼津プラサヴェルデ)の主催メンバーを募集しています。運営の経験がなくても大丈夫です。">
-<meta property="og:title" content="PyCon JP 2027 主催メンバー募集">
-<meta property="og:description" content="PyCon JP 2027(2027年9月24日〜26日、静岡・沼津プラサヴェルデ)の主催メンバーを募集しています。運営の経験がなくても大丈夫です。">
+<title data-i18n="pageTitle">PyCon JP 2027</title>
+<meta name="description" content="PyCon JP 2027(2027年9月24日〜26日、静岡・沼津プラサヴェルデ)の主催メンバーの募集は、現在一時停止しています。">
+<meta property="og:title" content="PyCon JP 2027">
+<meta property="og:description" content="PyCon JP 2027(2027年9月24日〜26日、静岡・沼津プラサヴェルデ)の主催メンバーの募集は、現在一時停止しています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://2027.pycon.jp/">
 <meta property="og:site_name" content="PyCon JP 2027">
@@ -236,7 +236,6 @@ html[lang="en"] .team > [data-i18n]{max-width:100%;overflow-wrap:anywhere}
 .req-list a:focus-visible{outline:3px solid var(--ai);outline-offset:3px;border-radius:4px}
 
 .cta-wrap{text-align:center;margin-top:56px}
-.cta-wrap .ok{display:block;margin-top:16px;font-weight:700;color:var(--ink-2)}
 
 /* お知らせ: 募集パネルと同じ幅の1枚のカードに、1行1件で並べる */
 .news{max-width:1080px;margin:0 auto;padding:32px 16px 0}
@@ -298,6 +297,19 @@ footer a{color:var(--shu)}
 .step:not(:last-child)::after{border-color:var(--ai)}
 .memories figcaption{background:#fff}
 .sec-hd h2{background:linear-gradient(transparent 64%,var(--ki) 64%)}
+/* 募集の一時停止中: 申し込みボタンを押せないグレーのボタンにする。ホバーの動きと影を消すため .btn:hover の後に置く */
+.btn.is-paused{background:#D6DFEC;color:var(--ink-2);box-shadow:none}
+.btn.is-paused:hover{translate:none;box-shadow:none}
+/* ヒーローでは雲の白に埋もれないよう、スクロールボタンと同じ淡い影を付ける */
+.hero-cta.is-paused,.hero-cta.is-paused:hover{box-shadow:0 3px 12px rgba(19,33,63,.18)}
+/* スマホ幅では最下部もヒーローと同じ余白と文字の大きさにし、文言を1行に収める */
+@media (max-width:760px){
+  .btn.is-paused{padding:0 16px;font-size:16px}
+}
+/* 360px 未満ではパネルの内側が狭く「一時停止中」の途中で折り返すので、最下部だけ文字を小さくする */
+@media (max-width:359px){
+  .cta-wrap .btn.is-paused{padding:0 12px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -345,7 +357,7 @@ footer a{color:var(--shu)}
     <div class="hero-heading">
       <h1 class="title"><picture><source type="image/avif" srcset="img/web/logo/lockup-snake-1-800.avif 800w, img/web/logo/lockup-snake-1-1401.avif 1401w" sizes="(max-width:860px) 92vw, min(54vw,780px)"><img class="lockup" src="img/web/logo/lockup-snake-1-1401.webp" alt="PyCon JP 2027 2027年9月24日（金）〜26日（日） 静岡・沼津プラサヴェルデ" data-i18n-alt="lockupAlt" width="1401" height="829" srcset="img/web/logo/lockup-snake-1-800.webp 800w, img/web/logo/lockup-snake-1-1401.webp 1401w" sizes="(max-width:860px) 92vw, min(54vw,780px)" fetchpriority="high"></picture></h1>
       <a class="hero-venue" href="https://www.google.com/maps/search/?api=1&query=%E3%83%97%E3%83%A9%E3%82%B5%E3%83%B4%E3%82%A7%E3%83%AB%E3%83%87" target="_blank" rel="noopener" title="地図を開く" data-i18n-title="mapTitle"><svg class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span data-i18n="map">地図を見る</span></a>
-      <a class="btn hero-cta" href="#join" title="運営の経験がなくても大丈夫です" data-i18n-title="noExperience" aria-label="主催メンバーに申し込む（運営の経験がなくても大丈夫です）" data-i18n-aria-label="applyLabel"><svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg><span data-i18n="apply">主催メンバーに申し込む</span></a>
+      <span class="btn hero-cta is-paused"><svg class="lucide lucide-circle-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="circle-pause" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="10" x2="10" y1="15" y2="9" /> <line x1="14" x2="14" y1="15" y2="9" /></svg><span data-i18n="applicationsPaused">主催メンバー募集は一時停止中</span></span>
     </div>
     <a class="hero-scroll" href="#join" aria-label="下へスクロール" data-i18n-aria-label="scrollDown"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
   </div>
@@ -355,6 +367,7 @@ footer a{color:var(--shu)}
   <div class="news-box">
     <div class="news-hd"><span class="en">NEWS</span><h2 id="news-title" data-i18n="newsTitle">お知らせ</h2></div>
     <ul class="news-list">
+      <li><a href="#join"><span class="news-meta"><time class="num" datetime="2026-12-21">2026.12.21</time><span class="news-badge" data-i18n="newsNotice">お知らせ</span></span><span class="news-title" data-i18n="newsPaused">主催メンバーの募集を一時停止しました</span><svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li>
       <li><a href="blog/2026-10-venue-visit.html"><span class="news-meta"><time class="num" datetime="2026-10-27">2026.10.27</time><span class="news-badge" data-i18n="newsBlog">ブログ</span></span><span class="news-title" data-i18n="newsVenueVisit">PyCon JP 2027 の会場、プラサヴェルデの下見に行ってきました</span><svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li>
     </ul>
   </div>
@@ -365,7 +378,7 @@ footer a{color:var(--shu)}
     <img class="floaty f1" src="img/web/shizuoka/mikan-illust.webp" alt="" width="269" height="280">
     <img class="floaty f2" src="img/web/shizuoka/tealeaf-illust.webp" alt="" width="280" height="243">
     <div class="sec-hd"><span class="en">JOIN US</span><h2 data-i18n="joinTitle">主催メンバー募集</h2></div>
-    <p class="lead"><span data-i18n="leadStart">PyCon JP 2027 を</span><mark data-i18n="leadHighlight">いっしょにつくる仲間</mark><span data-i18n="leadEnd">を募集します</span></p>
+    <p class="lead"><span data-i18n="leadStart">現在、主催メンバーの募集を</span><mark data-i18n="leadHighlight">一時停止</mark><span data-i18n="leadEnd">しています</span></p>
     <p class="x-note"><a href="https://x.com/pyconjapan" target="_blank" rel="noopener"><svg class="x-logo" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg><span data-i18n="xNotice">説明会や募集案内は X をご覧ください</span><span class="x-handle">@pyconjapan</span></a></p>
 
     <p class="mem-hd"><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></svg>PyCon JP 2026 HIROSHIMA</p>
@@ -416,8 +429,7 @@ footer a{color:var(--shu)}
     </ul>
 
     <div class="cta-wrap">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeluA5A-C0fEkgnqk82qqx9Vdf0RKjtgnkOx9NIE3ZFRiI5KA/viewform" target="_blank" rel="noopener"><svg class="lucide lucide-pen-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pen-line" aria-hidden="true"><path d="M12 20h9" /> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></svg><span data-i18n="apply">主催メンバーに申し込む</span></a>
-      <span class="ok" data-i18n="noExperience">運営の経験がなくても大丈夫です</span>
+      <span class="btn is-paused"><svg class="lucide lucide-circle-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="circle-pause" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="10" x2="10" y1="15" y2="9" /> <line x1="14" x2="14" y1="15" y2="9" /></svg><span data-i18n="applicationsPaused">主催メンバー募集は一時停止中</span></span>
     </div>
   </div>
 </section>
@@ -431,27 +443,27 @@ footer a{color:var(--shu)}
 <script>
 const translations = {
   "ja": {
-    "pageTitle": "PyCon JP 2027 主催メンバー募集",
+    "pageTitle": "PyCon JP 2027",
     "brand": "PyCon JP 2027",
     "languageLabel": "言語切り替え",
     "pauseMotion": "動きを止める",
     "teams": "チーム",
     "flow": "参加の流れ",
     "contact": "お問い合わせ",
-    "apply": "主催メンバーに申し込む",
+    "applicationsPaused": "主催メンバー募集は一時停止中",
     "lockupAlt": "PyCon JP 2027 2027年9月24日（金）〜26日（日） 静岡・沼津プラサヴェルデ",
     "mapTitle": "地図を開く",
     "scrollDown": "下へスクロール",
     "map": "地図を見る",
-    "noExperience": "運営の経験がなくても大丈夫です",
-    "applyLabel": "主催メンバーに申し込む（運営の経験がなくても大丈夫です）",
     "newsTitle": "お知らせ",
+    "newsNotice": "お知らせ",
+    "newsPaused": "主催メンバーの募集を一時停止しました",
     "newsBlog": "ブログ",
     "newsVenueVisit": "PyCon JP 2027 の会場、プラサヴェルデの下見に行ってきました",
     "joinTitle": "主催メンバー募集",
-    "leadStart": "PyCon JP 2027 を",
-    "leadHighlight": "いっしょにつくる仲間",
-    "leadEnd": "を募集します",
+    "leadStart": "現在、主催メンバーの募集を",
+    "leadHighlight": "一時停止",
+    "leadEnd": "しています",
     "xNotice": "説明会や募集案内は X をご覧ください",
     "photoGroupAlt": "PyCon JP 2026 の参加者とスタッフの集合写真",
     "photoGroup": "みんなで",
@@ -517,27 +529,27 @@ const translations = {
     "localLabel": "地域連携：静岡の業者や地域団体との連携"
   },
   "en": {
-    "pageTitle": "PyCon JP 2027 — Join the organizing team",
+    "pageTitle": "PyCon JP 2027",
     "brand": "PyCon JP 2027",
     "languageLabel": "Language",
     "pauseMotion": "Pause animations",
     "teams": "Teams",
     "flow": "How to join",
     "contact": "Contact",
-    "apply": "Apply to join",
+    "applicationsPaused": "Applications paused",
     "lockupAlt": "PyCon JP 2027, September 24–26, 2027, Plaza Verde, Numazu, Shizuoka",
     "mapTitle": "Open map",
     "scrollDown": "Scroll down",
     "map": "Map",
-    "noExperience": "No organizing experience needed",
-    "applyLabel": "Apply to join (no organizing experience needed)",
     "newsTitle": "News",
+    "newsNotice": "Notice",
+    "newsPaused": "We’ve paused applications to join the organizing team",
     "newsBlog": "Blog",
     "newsVenueVisit": "We visited our venue, Plaza Verde (in Japanese)",
     "joinTitle": "Join the organizing team",
-    "leadStart": "We’re looking for ",
-    "leadHighlight": "teammates",
-    "leadEnd": " to help create PyCon JP 2027.",
+    "leadStart": "Applications to join the organizing team are currently ",
+    "leadHighlight": "paused",
+    "leadEnd": ".",
     "xNotice": "Info sessions and recruiting updates are posted on X",
     "photoGroupAlt": "Group photo of PyCon JP 2026 attendees and organizers",
     "photoGroup": "Together",
